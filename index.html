@@ -179,6 +179,7 @@
     .ev-socal { --c1: #062f45; --c2: #138aa8; --glow: rgba(110,235,240,.45); --accent: #b4f3f5; }
     .event.full { grid-column: 1 / -1; min-height: 0; }
     .ev-verify { --c1: #2a0a2c; --c2: #a8237a; --glow: rgba(255,140,210,.5); --accent: #ffc4e6; }
+    .ev-vericode { --c1: #04261c; --c2: #0f8a5f; --glow: rgba(110,240,180,.45); --accent: #b2f5d6; }
     .ev-caltech { --c1: #1a0e06; --c2: #d9560a; --glow: rgba(255,150,60,.6); --accent: #ffc18a; }
     .chip.hot { background: #ff6b0a; border-color: #ff6b0a; color: #fff; }
     .ev-link.solid { background: #fff; color: #b8470a; border-color: #fff; }
@@ -186,8 +187,8 @@
     .ev-foot.split { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .ev-note { font-size: 13.5px; color: rgba(255,255,255,.8); }
     .ev-note b { color: var(--accent); }
-    @media (max-width: 960px) { .events { grid-template-columns: 1fr 1fr; } .event.wide { grid-column: span 2; } .event.full { grid-column: 1 / -1; } }
-    @media (max-width: 640px) { .events { grid-template-columns: 1fr; } .event.wide, .event.full { grid-column: auto; } .event.wide .ev-title { font-size: 36px; } .event { min-height: 0; padding: 24px 22px 22px; } .ev-year { font-size: 110px; } }
+    @media (max-width: 960px) { .events { grid-template-columns: 1fr 1fr; } .event.span-md { grid-column: span 2; } .event.wide { grid-column: span 2; } .event.full { grid-column: 1 / -1; } }
+    @media (max-width: 640px) { .events { grid-template-columns: 1fr; } .event.wide, .event.full, .event.span-md { grid-column: auto; } .event.wide .ev-title { font-size: 36px; } .event { min-height: 0; padding: 24px 22px 22px; } .ev-year { font-size: 110px; } }
 
     /* Upcoming event */
     .announce { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; backdrop-filter: blur(8px); transition: background .2s; }
@@ -400,12 +401,12 @@
         <div class="section-head reveal">
           <span class="eyebrow">Our workshop community</span>
           <h2>Alongside leading voices in AI</h2>
-          <p>The workshops and symposia AIX has supported have brought together invited speakers and organizers from Stanford, UC Berkeley, UT Austin, UIUC, UCLA, NYU, Northwestern and beyond.</p>
+          <p>The workshops and symposia AIX has supported have brought together invited speakers and organizers from Stanford, UC Berkeley, UT Austin, UIUC, UCLA, Northwestern, AWS and beyond.</p>
         </div>
         <div class="luminaries">
           <div class="lum reveal">
             <img src="static/featured/feifei-li.png" alt="Fei-Fei Li" loading="lazy">
-            <strong>Fei-Fei Li</strong><span class="org">Stanford University</span>
+            <strong>Fei-Fei Li</strong><span class="org">Stanford</span>
             <ul><li><b>Steering Committee</b>FMEA @ CVPR 2026</li><li><b>Organizing Committee</b>EAI @ NeurIPS 2025</li></ul>
           </div>
           <div class="lum reveal">
@@ -414,14 +415,24 @@
             <ul><li><b>Invited Speaker</b>Verify Agents @ NeurIPS 2026</li></ul>
           </div>
           <div class="lum reveal">
+            <img src="static/featured/vc-dawn-song.jpg" alt="Dawn Song" loading="lazy">
+            <strong>Dawn Song</strong><span class="org">UC Berkeley</span>
+            <ul><li><b>Invited Speaker</b>VeriCodeGen @ NeurIPS 2026</li></ul>
+          </div>
+          <div class="lum reveal">
             <img src="static/featured/yejin-choi.png" alt="Yejin Choi" loading="lazy">
             <strong>Yejin Choi</strong><span class="org">Stanford · NVIDIA</span>
             <ul><li><b>Steering Committee</b>FMEA @ CVPR 2026</li><li><b>Organizing Committee</b>EAI @ NeurIPS 2025</li></ul>
           </div>
           <div class="lum reveal">
             <img src="static/featured/percy-liang.jpeg" alt="Percy Liang" loading="lazy">
-            <strong>Percy Liang</strong><span class="org">Stanford University</span>
+            <strong>Percy Liang</strong><span class="org">Stanford</span>
             <ul><li><b>Organizing Committee</b>EAI @ NeurIPS 2025</li></ul>
+          </div>
+          <div class="lum reveal">
+            <img src="static/featured/vc-leonardo-de-moura.jpg" alt="Leonardo de Moura" loading="lazy">
+            <strong>Leonardo de Moura</strong><span class="org">AWS</span>
+            <ul><li><b>Invited Speaker</b>VeriCodeGen @ NeurIPS 2026</li></ul>
           </div>
           <div class="lum reveal">
             <img src="static/featured/kristen-grauman.jpg" alt="Kristen Grauman" loading="lazy">
@@ -430,7 +441,7 @@
           </div>
           <div class="lum reveal">
             <img src="static/featured/jiajun-wu.png" alt="Jiajun Wu" loading="lazy">
-            <strong>Jiajun Wu</strong><span class="org">Stanford University</span>
+            <strong>Jiajun Wu</strong><span class="org">Stanford</span>
             <ul><li><b>Steering Committee</b>FMEA @ CVPR 2026</li><li><b>Organizing Committee</b>EAI @ NeurIPS 2025</li></ul>
           </div>
           <div class="lum reveal">
@@ -442,11 +453,6 @@
             <img src="static/featured/kaiwei-chang.jpg" alt="Kai-Wei Chang" loading="lazy">
             <strong>Kai-Wei Chang</strong><span class="org">UCLA</span>
             <ul><li><b>Invited Speaker</b>Texas NLP 2026</li></ul>
-          </div>
-          <div class="lum reveal">
-            <img src="static/featured/eunsol-choi.jpg" alt="Eunsol Choi" loading="lazy">
-            <strong>Eunsol Choi</strong><span class="org">NYU</span>
-            <ul><li><b>Invited Speaker</b>SoCal NLP 2024</li></ul>
           </div>
           <div class="lum reveal">
             <img src="static/featured/manling-li.jpg" alt="Manling Li" loading="lazy">
@@ -471,13 +477,6 @@
           <p>Since 2024, AIX has partnered with leading AI workshops and research communities across computer vision, embodied AI, AI agents and NLP.</p>
         </div>
         <div class="events">
-          <article class="event ev-caltech full reveal" id="upcoming">
-            <span class="ev-year" aria-hidden="true">2026</span>
-            <div class="ev-top"><span class="chip hot">Upcoming · Registration open</span><span class="chip role">AIX · Supporter</span><span class="chip">Nov 21, 2026</span><span class="chip">Caltech, Pasadena</span></div>
-            <h3 class="ev-title">AI in Academia <span>@ Caltech 2026</span></h3>
-            <p class="ev-full">How We Use AI in Research — a small-group workshop with student talks, posters and an academia × industry panel. Hosted by Caltech C (Caltech Chinese Association).</p>
-            <div class="ev-foot split"><span class="ev-note"><b>Abstracts due Nov 7</b> · Open to PhD students &amp; postdocs in Southern California</span><a class="ev-link solid" href="https://luma.com/4p27pped" target="_blank" rel="noopener">Register on Luma <span aria-hidden="true">→</span></a></div>
-          </article>
           <article class="event ev-verify wide reveal">
             <span class="ev-year" aria-hidden="true">2026</span>
             <div class="ev-top"><span class="chip hot">Upcoming</span><span class="chip role">AIX · Platinum sponsor</span><span class="chip">Dec 12, 2026</span><span class="chip">Sydney, Australia</span></div>
@@ -489,27 +488,23 @@
             </div>
             <div class="ev-foot"><a class="ev-link" href="https://verify-agents-workshop.github.io/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
           </article>
-          <article class="event ev-neurips reveal">
-            <span class="ev-year" aria-hidden="true">2025</span>
-            <div class="ev-top"><span class="chip role">AIX · Main industry sponsor</span><span class="chip">Dec 7, 2025</span><span class="chip">San Diego, CA</span></div>
-            <h3 class="ev-title">EAI <span>@ NeurIPS 2025</span></h3>
-            <p class="ev-full">Embodied Agent Interface Challenge — NeurIPS 2025 Competition Track</p>
-            <div class="ev-people">
-              <div class="avatars"><img src="static/featured/feifei-li.png" alt="Li Fei-Fei" title="Li Fei-Fei" loading="lazy"><img src="static/featured/jiajun-wu.png" alt="Jiajun Wu" title="Jiajun Wu" loading="lazy"><img src="static/featured/yejin-choi.png" alt="Yejin Choi" title="Yejin Choi" loading="lazy"><img src="static/featured/percy-liang.jpeg" alt="Percy Liang" title="Percy Liang" loading="lazy"><img src="static/featured/manling-li.jpg" alt="Manling Li" title="Manling Li" loading="lazy"><img src="static/featured/erran-li.png" alt="Li Erran Li" title="Li Erran Li" loading="lazy"></div>
-              <p class="ev-group"><b>Organizers include</b>Li Fei-Fei, Jiajun Wu, Yejin Choi, Percy Liang, Manling Li, Li Erran Li</p>
-            </div>
-            <div class="ev-foot"><a class="ev-link" href="https://foundation-models-meet-embodied-agents.github.io/eai_challenge/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
-          </article>
-          <article class="event ev-texas reveal">
+          <article class="event ev-vericode reveal">
             <span class="ev-year" aria-hidden="true">2026</span>
-            <div class="ev-top"><span class="chip role">AIX · Sponsor</span><span class="chip">Apr 3, 2026</span><span class="chip">Texas A&amp;M University</span></div>
-            <h3 class="ev-title">Texas NLP <span>2026</span></h3>
-            <p class="ev-full">Texas NLP Symposium 2026</p>
+            <div class="ev-top"><span class="chip hot">Upcoming</span><span class="chip role">AIX · Bronze sponsor</span><span class="chip">Dec 12, 2026</span><span class="chip">Atlanta, GA</span></div>
+            <h3 class="ev-title">VeriCodeGen <span>@ NeurIPS 2026</span></h3>
+            <p class="ev-full">AI for Verifiable Coding — NeurIPS 2026 Workshop</p>
             <div class="ev-people">
-              <div class="avatars"><img src="static/featured/raymond-mooney.jpg" alt="Raymond Mooney" title="Raymond Mooney" loading="lazy"><img src="static/featured/kaiwei-chang.jpg" alt="Kai-Wei Chang" title="Kai-Wei Chang" loading="lazy"></div>
-              <p class="ev-group"><b>Invited speakers</b>Raymond Mooney (UT Austin), Kai-Wei Chang (UCLA)</p>
+              <div class="avatars"><img src="static/featured/vc-leonardo-de-moura.jpg" alt="Leonardo de Moura" title="Leonardo de Moura" loading="lazy"><img src="static/featured/vc-dawn-song.jpg" alt="Dawn Song" title="Dawn Song" loading="lazy"><img src="static/featured/vc-shan-lu.jpg" alt="Shan Lu" title="Shan Lu" loading="lazy"><img src="static/featured/vc-baishakhi-ray.jpg" alt="Baishakhi Ray" title="Baishakhi Ray" loading="lazy"><img src="static/featured/vc-vijay-ganesh.jpg" alt="Vijay Ganesh" title="Vijay Ganesh" loading="lazy"><img src="static/featured/vc-emily-first.jpg" alt="Emily First" title="Emily First" loading="lazy"></div>
+              <p class="ev-group"><b>Invited speakers</b>Leonardo de Moura (AWS), Dawn Song (UC Berkeley), Shan Lu (UChicago), Baishakhi Ray (Columbia), Vijay Ganesh (Georgia Tech), Emily First (Rutgers)</p>
             </div>
-            <div class="ev-foot"><a class="ev-link" href="https://texas-nlp.github.io/2026/index.html" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
+            <div class="ev-foot"><a class="ev-link" href="https://vericodegen.github.io/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="event ev-caltech reveal" id="upcoming">
+            <span class="ev-year" aria-hidden="true">2026</span>
+            <div class="ev-top"><span class="chip hot">Upcoming · Registration open</span><span class="chip role">AIX · Supporter</span><span class="chip">Nov 21, 2026</span><span class="chip">Caltech, Pasadena</span></div>
+            <h3 class="ev-title">AI in Academia <span>@ Caltech 2026</span></h3>
+            <p class="ev-full">How We Use AI in Research — a small-group workshop with student talks, posters and an academia × industry panel. Hosted by Caltech C (Caltech Chinese Association).</p>
+            <div class="ev-foot split"><span class="ev-note">For PhD students &amp; postdocs in Southern California</span><a class="ev-link solid" href="https://luma.com/4p27pped" target="_blank" rel="noopener">Register on Luma <span aria-hidden="true">→</span></a></div>
           </article>
           <article class="event ev-cvpr wide reveal">
             <span class="ev-year" aria-hidden="true">2026</span>
@@ -523,7 +518,29 @@
             </div>
             <div class="ev-foot"><a class="ev-link" href="https://foundation-models-meet-embodied-agents.github.io/cvpr2026/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
           </article>
-          <article class="event ev-socal full reveal">
+          <article class="event ev-texas reveal">
+            <span class="ev-year" aria-hidden="true">2026</span>
+            <div class="ev-top"><span class="chip role">AIX · Sponsor</span><span class="chip">Apr 3, 2026</span><span class="chip">Texas A&amp;M University</span></div>
+            <h3 class="ev-title">Texas NLP <span>2026</span></h3>
+            <p class="ev-full">Texas NLP Symposium 2026</p>
+            <div class="ev-people">
+              <div class="avatars"><img src="static/featured/raymond-mooney.jpg" alt="Raymond Mooney" title="Raymond Mooney" loading="lazy"><img src="static/featured/kaiwei-chang.jpg" alt="Kai-Wei Chang" title="Kai-Wei Chang" loading="lazy"></div>
+              <p class="ev-group"><b>Invited speakers</b>Raymond Mooney (UT Austin), Kai-Wei Chang (UCLA)</p>
+            </div>
+            <div class="ev-foot"><a class="ev-link" href="https://texas-nlp.github.io/2026/index.html" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="event ev-neurips reveal">
+            <span class="ev-year" aria-hidden="true">2025</span>
+            <div class="ev-top"><span class="chip role">AIX · Main industry sponsor</span><span class="chip">Dec 7, 2025</span><span class="chip">San Diego, CA</span></div>
+            <h3 class="ev-title">EAI <span>@ NeurIPS 2025</span></h3>
+            <p class="ev-full">Embodied Agent Interface Challenge — NeurIPS 2025 Competition Track</p>
+            <div class="ev-people">
+              <div class="avatars"><img src="static/featured/feifei-li.png" alt="Li Fei-Fei" title="Li Fei-Fei" loading="lazy"><img src="static/featured/jiajun-wu.png" alt="Jiajun Wu" title="Jiajun Wu" loading="lazy"><img src="static/featured/yejin-choi.png" alt="Yejin Choi" title="Yejin Choi" loading="lazy"><img src="static/featured/percy-liang.jpeg" alt="Percy Liang" title="Percy Liang" loading="lazy"><img src="static/featured/manling-li.jpg" alt="Manling Li" title="Manling Li" loading="lazy"><img src="static/featured/erran-li.png" alt="Li Erran Li" title="Li Erran Li" loading="lazy"></div>
+              <p class="ev-group"><b>Organizers include</b>Li Fei-Fei, Jiajun Wu, Yejin Choi, Percy Liang, Manling Li, Li Erran Li</p>
+            </div>
+            <div class="ev-foot"><a class="ev-link" href="https://foundation-models-meet-embodied-agents.github.io/eai_challenge/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="event ev-socal span-md reveal">
             <span class="ev-year" aria-hidden="true">2024</span>
             <div class="ev-top"><span class="chip role">AIX · Platinum sponsor</span><span class="chip">Nov 22, 2024</span><span class="chip">UC San Diego</span></div>
             <h3 class="ev-title">SoCal NLP <span>2024</span></h3>
@@ -842,7 +859,7 @@
           <div class="talk-body">
             <div class="talk-speaker">
               <img src="static/speaker/HaowenZhouCaltech.jpg" alt="Haowen Zhou" loading="lazy">
-              <div><strong><a href="https://hwzhou2020.github.io" target="_blank" rel="noopener">Haowen Zhou</a></strong><span>PhD Candidate · Biophotonics Lab, Electrical Engineering, Caltech (at time of talk)</span><span class="now">Now: Postdoctoral Scholar, Stanford University</span></div>
+              <div><strong><a href="https://hwzhou2020.github.io" target="_blank" rel="noopener">Haowen Zhou</a></strong><span>PhD Candidate · Biophotonics Lab, Electrical Engineering, Caltech (at time of talk)</span><span class="now">Now: Postdoctoral Scholar, Stanford</span></div>
             </div>
             <h5>Abstract</h5>
             <p>Over the past century, microscopy has evolved significantly through advances in hardware design. However, pushing the boundaries of imaging performance using purely optical and mechanical innovations has become increasingly challenging. Meanwhile, the rapid growth in computational power has transformed the way we process and analyze imaging data, enabling a paradigm shift in microscopy. By offloading complexity from hardware to algorithms, computational microscopy—a rising interdisciplinary field—offers a powerful approach to simplify system design, correct aberrations, and extract more information from data. In this talk, I will explore how computational techniques can enhance modern imaging systems, with case studies in biological and pathological applications that highlight the potential of this synergistic approach.</p>
@@ -965,7 +982,7 @@
           <img src="static/speaker/HaowenZhouCaltech.jpg" alt="Haowen Zhou" loading="lazy">
           <strong>Haowen Zhou</strong>
           <span>Postdoctoral Scholar</span>
-          <em class="aff aff-stanford">Stanford University</em>
+          <em class="aff aff-stanford">Stanford</em>
         </a>
         </div>
       </div>
