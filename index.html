@@ -180,6 +180,7 @@
     .event.full { grid-column: 1 / -1; min-height: 0; }
     .ev-verify { --c1: #2a0a2c; --c2: #a8237a; --glow: rgba(255,140,210,.5); --accent: #ffc4e6; }
     .ev-vericode { --c1: #04261c; --c2: #0f8a5f; --glow: rgba(110,240,180,.45); --accent: #b2f5d6; }
+    .ev-coffee { --c1: #2b0a0e; --c2: #b3262f; --glow: rgba(255,140,140,.5); --accent: #ffc9c2; }
     .ev-caltech { --c1: #1a0e06; --c2: #d9560a; --glow: rgba(255,150,60,.6); --accent: #ffc18a; }
     .chip.hot { background: #ff6b0a; border-color: #ff6b0a; color: #fff; }
     .ev-link.solid { background: #fff; color: #b8470a; border-color: #fff; }
@@ -187,7 +188,7 @@
     .ev-foot.split { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .ev-note { font-size: 13.5px; color: rgba(255,255,255,.8); }
     .ev-note b { color: var(--accent); }
-    @media (max-width: 960px) { .events { grid-template-columns: 1fr 1fr; } .event.span-md { grid-column: span 2; } .event.wide { grid-column: span 2; } .event.full { grid-column: 1 / -1; } }
+    @media (max-width: 960px) { .events { grid-template-columns: 1fr 1fr; } .event.span-md { grid-column: span 2; } .event.wide { grid-column: span 2; } .event.wide.narrow-md { grid-column: auto; } .event.full { grid-column: 1 / -1; } }
     @media (max-width: 640px) { .events { grid-template-columns: 1fr; } .event.wide, .event.full, .event.span-md { grid-column: auto; } .event.wide .ev-title { font-size: 36px; } .event { min-height: 0; padding: 24px 22px 22px; } .ev-year { font-size: 110px; } }
 
     /* Upcoming event */
@@ -333,6 +334,7 @@
   <main id="top">
     <section class="hero">
       <div class="wrap">
+        <a class="announce" href="https://luma.com/b2c206nd" target="_blank" rel="noopener"><b>New</b>Agents &amp; Coffee · AIX × NeurIPS Sydney · Dec 9 · Register →</a><br>
         <span class="eyebrow">Academia-Industry X · Since 2024</span>
         <h1>Where <em>academia</em> and <em>industry</em> meet to move AI forward.</h1>
         <p class="lead">AIX hosts AI events and supports workshops that connect researchers, students and industry practitioners — driving collaboration, open communication and the next generation of AI talent.</p>
@@ -346,7 +348,7 @@
     <div class="stats">
       <div class="wrap">
         <div class="stats-grid reveal">
-          <div class="stat"><b>4</b><span>Conference &amp; workshop partnerships</span></div>
+          <div class="stat"><b>6</b><span>Conference &amp; workshop partnerships</span></div>
           <div class="stat"><b>15</b><span>Research talks at AIX meetups</span></div>
           <div class="stat"><b>3</b><span>Universities: Caltech, UCLA, USC</span></div>
           <div class="stat"><b>2024</b><span>Building community since</span></div>
@@ -498,7 +500,14 @@
             </div>
             <div class="ev-foot"><a class="ev-link" href="https://vericodegen.github.io/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span></a></div>
           </article>
-          <article class="event ev-caltech reveal">
+          <article class="event ev-coffee wide narrow-md reveal" id="upcoming">
+            <span class="ev-year" aria-hidden="true">2026</span>
+            <div class="ev-top"><span class="chip hot">Upcoming · Free</span><span class="chip role">Hosted by AIX</span><span class="chip">Dec 9, 2026</span><span class="chip">Sydney, Australia</span></div>
+            <h3 class="ev-title">Agents &amp; Coffee <span>@ NeurIPS 2026</span></h3>
+            <p class="ev-full">An AIX × NeurIPS Sydney side event — take a break from the posters for coffee and conversation about AI agents with Sydney's builders and researchers.</p>
+            <div class="ev-foot split"><span class="ev-note"><b>3:30–5:00 pm AEDT</b> · Free · Registration requires approval</span><a class="ev-link solid" href="https://luma.com/b2c206nd" target="_blank" rel="noopener">Register on Luma <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="event ev-caltech span-md reveal">
             <span class="ev-year" aria-hidden="true">2026</span>
             <div class="ev-top"><span class="chip role">AIX · Supporter</span><span class="chip">Nov 21, 2026</span><span class="chip">Caltech, Pasadena</span></div>
             <h3 class="ev-title">AI in Academia <span>@ Caltech 2026</span></h3>
